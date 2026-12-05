@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чудо Обувь — Магазин</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="Логотип Чудо Обувь" class="logo">
+            <h1>Чудо Обувь</h1>
+        </div>
+        <div class="auth-block" id="auth-block">
+            <input type="text" id="login-input" placeholder="Введите логин">
+            <button id="login-btn" class="btn accent">Войти</button>
+        </div>
+        <div class="user-info hidden" id="user-info">
+            <span id="user-name"></span>
+            <button id="logout-btn" class="btn">Выйти</button>
+            <button id="cart-btn" class="btn accent">Корзина (<span id="cart-count">0</span>)</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="filters">
+            <input type="text" id="search-input" placeholder="Поиск по названию...">
+            <select id="category-select">
+                <option value="all">Все категории</option>
+                <option value="Детская обувь">Детская обувь</option>
+                <option value="Женская обувь">Женская обувь</option>
+                <option value="Мужская обувь">Мужская обувь</option>
+            </select>
+            <select id="sort-select">
+                <option value="name">По названию</option>
+                <option value="price_asc">Сначала дешевые</option>
+                <option value="price_desc">Сначала дорогие</option>
+            </select>
+        </section>
+
+        <section id="products-grid" class="grid">
+            <!-- Сюда будут загружаться карточки товаров -->
+        </section>
+
+        <!-- Модальное окно корзины -->
+        <div id="cart-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-btn" id="close-cart">&times;</span>
+                <h2>Ваша корзина</h2>
+                <div id="cart-items"></div>
+                <div class="cart-total">Итого: <span id="cart-total-sum">0</span> руб.</div>
+                <input type="text" id="customer-name" placeholder="ФИО клиента">
+                <button id="checkout-btn" class="btn accent">Оформить заказ</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
