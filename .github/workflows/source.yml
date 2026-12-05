@@ -1,0 +1,32 @@
+name: Публикация студенческого шаблона
+
+on:
+  push:
+    branches: [source]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-student-template
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+
+  publish:
+    needs: tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Пересоздать main без файлов решения
+        run: |
+          git checkout --orphan student-template HEAD
+          git rm -f -- Решение/database.sql Решение/erd.pdf
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Обновить студенческий шаблон"
+          git push --force origin HEAD:refs/heads/main
